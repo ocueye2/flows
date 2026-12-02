@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Flows
+Comment=Shortcuts for Linux — when X, do Y
+Exec=flows gui
+Icon=flows
+Terminal=false
+Categories=Utility;Automation;
+StartupWMClass=flows

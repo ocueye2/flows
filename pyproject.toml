@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flows"
+version = "0.1.0"
+description = "Shortcuts for Linux — tap together triggers and actions, no YAML, no shell script"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Carson Maynard"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PyGObject>=3.46"]
+ha-keyring = ["keyring>=24"]
+
+[project.scripts]
+flows = "flows.cli:main"
+flowsd = "flows.daemon:main"
+
+[tool.setuptools.packages.find]
+include = ["flows*"]

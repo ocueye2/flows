@@ -1,0 +1,1 @@
+{"actions":[{"data":{"brightness_pct":100},"entity":"light.desk","type":"homeassistant.turn_on"},{"text":"Welcome home — desk is on","type":"system.notify"}],"color":"green","conditions":[{"type":"battery.is_charging"}],"icon":"home","id":"arriving-home","name":"Arriving Home","run_mode":"immediately","trigger":{"place":"home","type":"location.arrived"}}

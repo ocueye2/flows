@@ -1,0 +1,1 @@
+{"actions":[{"text":"Good morning — time to start the day","type":"system.notify"}],"color":"orange","conditions":[],"icon":"sun","id":"morning-brief","name":"Morning Brief","run_mode":"immediately","trigger":{"days":["Mon","Tue","Wed","Thu","Fri"],"time":"07:30","type":"time.of_day"}}

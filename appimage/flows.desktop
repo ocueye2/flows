@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Flows
+Version=1.0
+X-AppImage-Version=0.1.0
+Comment=Shortcuts for Linux — when X, do Y
+Exec=flows gui
+Icon=flows
+Categories=Utility;Automation;
+Terminal=false
+StartupNotify=false

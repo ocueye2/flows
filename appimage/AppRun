@@ -1,0 +1,15 @@
+#!/bin/sh
+# AppRun — entry point when the .AppImage is executed.
+# The image is read-only, so automations / places / history live in
+# ~/.local/share/flows (created on first run) — see flows/model.py.
+set -e
+HERE="$(dirname "$(readlink -f "$0")")"
+export PYTHONPATH="$HERE/usr/lib/flows:$PYTHONPATH"
+# Prefer the bundled Python when appimage-builder included it; fall
+# back to the system python3 (which provides python3-gi on the host
+# for the GTK GUI — the CLI and daemon need no GTK at all).
+if [ -x "$HERE/usr/bin/python3" ]; then
+  exec "$HERE/usr/bin/python3" -m flows.cli "$@"
+else
+  exec python3 -m flows.cli "$@"
+fi
