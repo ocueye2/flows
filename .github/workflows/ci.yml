@@ -25,5 +25,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install PyYAML
+        # Lets the packaging tests actually parse the YAML instead of
+        # skipping (they skip when PyYAML is missing).
+        run: python3 -m pip install pyyaml
+
       - name: Run tests
         run: python3 -m unittest discover -s tests -v
