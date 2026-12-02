@@ -43,6 +43,22 @@ class TestAppImageRecipe(unittest.TestCase):
         self.assertNotIn("sign-key:", text,
                          "sign-key must be absent (unsigned), not set")
 
+    def test_apt_packages_use_ubuntu_names(self):
+        """Ubuntu 22.04 renames the libadwaita GIR package.
+
+        Debian calls it gir1.2-adwaita-1; Ubuntu jammy ships it as
+        gir1.2-adw-1 (source libadwaita-1 1.1.7). The Debian name made
+        AppImage runs #5 and #6 fail with "E: Unable to locate package
+        gir1.2-adwaita-1" even though every other package resolved.
+        """
+        # Check real (non-comment) lines only — the explanatory comment
+        # in the recipe mentions the wrong name in words.
+        lines = [l for l in _read("appimage/AppImageBuilder.yml").splitlines()
+                 if not l.strip().startswith("#")]
+        recipe = "\n".join(lines)
+        self.assertNotIn("gir1.2-adwaita-1", recipe)
+        self.assertIn("gir1.2-adw-1", recipe)
+
     def test_recipe_has_required_sections(self):
         text = _read("appimage/AppImageBuilder.yml")
         for section in ("AppDir:", "AppImage:", "version: 1",
