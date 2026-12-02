@@ -15,7 +15,6 @@ remove the key. These tests are stdlib-only (no PyYAML in the CI
 test job) so they run in the same ``python3 -m unittest`` job that
 already passes, and they fail locally the moment the recipe regresses.
 """
-import os
 import re
 import unittest
 from pathlib import Path
@@ -93,7 +92,14 @@ class TestWorkflows(unittest.TestCase):
     def test_build_script_references_recipe(self):
         script = _read("appimage/build-appimage.sh")
         self.assertIn("AppImageBuilder.yml", script)
-        self.assertTrue(os.access(ROOT / "appimage/build-appimage.sh", os.X_OK))
+        # Do NOT assert the executable bit here: the GitHub push path
+        # (connector / web UI) strips file modes, so a file that is
+        # +x locally lands 644 on GitHub and this check fails in CI
+        # even though CI runs it as `bash appimage/build-appimage.sh`
+        # (see Tests #2 / AppImage #3, Dec 2). The script only needs
+        # to be a real shell script that invokes appimage-builder.
+        self.assertTrue(script.strip(), "build script is empty")
+        self.assertIn("appimage-builder", script)
 
 
 if __name__ == "__main__":
