@@ -54,10 +54,15 @@ make it executable, and run it — no install, no root:
 
 ```sh
 chmod +x Flows-*-x86_64.AppImage
-./Flows-*-x86_64.AppImage gui     # GUI (needs a desktop session)
+./Flows-*-x86_64.AppImage         # opens the UI (no arguments needed)
 ./Flows-*-x86_64.AppImage list    # CLI, works headless
 ./Flows-*-x86_64.AppImage daemon  # flowsd
 ```
+
+Double-clicking the AppImage on the desktop opens the UI the same
+way — launching with no arguments always opens it, just like
+`flows gui`. (`flows` with no arguments does the same after
+`./install.sh`.)
 
 It bundles the GTK 4 / libadwaita runtime via appimage-builder
 (`appimage/AppImageBuilder.yml`) — PyInstaller alone can't bundle a

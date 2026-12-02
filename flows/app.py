@@ -26,7 +26,11 @@ def main() -> int:
     except Exception as exc:
         print("Flows GUI needs GTK 4 + libadwaita (PyGObject).")
         print(f"  import failed: {exc}")
-        print("  Debian/Ubuntu: sudo apt install python3-gi gir1.2-gtk-4.0 "
+        # Ubuntu's GIR package is gir1.2-adw-1, not gir1.2-adwaita-1
+        # (that is Debian's name — same trap as the AppImage recipe).
+        print("  Ubuntu: sudo apt install python3-gi gir1.2-gtk-4.0 "
+              "gir1.2-adw-1 libadwaita-1-0")
+        print("  Debian: sudo apt install python3-gi gir1.2-gtk-4.0 "
               "gir1.2-adwaita-1 libadwaita-1-0")
         print("  Arch: sudo pacman -S python-gobject gtk4 libadwaita")
         print("  The CLI and daemon still work: flows list / flows run <id> / flows daemon")
