@@ -105,6 +105,24 @@ class TestWorkflows(unittest.TestCase):
             self.assertTrue("on" in data or True in data,
                             f"{name} is missing its 'on:' triggers")
 
+    def test_build_script_passes_appdir(self):
+        """appimage-builder ignores the recipe's AppDir.path.
+
+        Its --appdir defaults to ./AppDir (see its argparse). Our script
+        assembles Flows.AppDir, so without --appdir the tool deploys
+        into a fresh ./AppDir and never sees the assembled icon —
+        AppImage #7 failed with "Unable to find any app icon named:
+        flows" for exactly this reason.
+        """
+        script = _read("appimage/build-appimage.sh")
+        self.assertIn("--appdir", script)
+        # The --appdir value must be the same dir the script assembles.
+        appdir = re.search(r'APPDIR="\$ROOT/([^"]+)"', script)
+        self.assertIsNotNone(appdir, "script must define APPDIR")
+        self.assertIn(f'--appdir "$APPDIR"', script)
+        recipe = _read("appimage/AppImageBuilder.yml")
+        self.assertIn(f"path: ./{appdir.group(1)}", recipe)
+
     def test_build_script_references_recipe(self):
         script = _read("appimage/build-appimage.sh")
         self.assertIn("AppImageBuilder.yml", script)

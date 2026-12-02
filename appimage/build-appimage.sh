@@ -58,7 +58,12 @@ python3 -m pip install --quiet appimage-builder
 # appimage-builder reads AppImageBuilder.yml; it apt-installs the GTK
 # runtime into the AppDir and runs appimagetool. Needs root/sudo on a
 # local machine for the apt step — in CI it runs as root already.
-appimage-builder --skip-test --recipe appimage/AppImageBuilder.yml
+# --appdir is REQUIRED: appimage-builder ignores the recipe's
+# AppDir.path and defaults to ./AppDir. Without it, it deploys into a
+# fresh ./AppDir and never sees the icon/desktop/AppRun we assembled
+# in Flows.AppDir — AppImage #7 failed exactly that way ("Unable to
+# find any app icon named: flows"). See tests/test_packaging.py.
+appimage-builder --skip-test --appdir "$APPDIR" --recipe appimage/AppImageBuilder.yml
 
 # appimage-builder names the output after the recipe; normalise it.
 BUILT="$(ls -t Flows-*-x86_64.AppImage 2>/dev/null | head -n 1 || true)"
