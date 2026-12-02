@@ -29,6 +29,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install PyYAML
+        # The build script runs the tests first; same reason as ci.yml.
+        run: python3 -m pip install pyyaml
+
       - name: Build AppImage
         run: bash appimage/build-appimage.sh
 
