@@ -18,7 +18,7 @@ AppDir:
     id: com.carsonmayn.flows
     name: Flows
     icon: flows
-    version: "0.1.0"
+    version: "0.1.1"
     exec: usr/bin/python3
     exec_args: "-m flows.cli gui"
   apt:

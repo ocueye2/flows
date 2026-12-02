@@ -73,6 +73,12 @@ class TestAppImageRecipe(unittest.TestCase):
         # compares it against the latest GitHub release).
         desktop = _read("appimage/flows.desktop")
         self.assertIn(f"X-AppImage-Version={version}", desktop)
+        # VERSION is the single source of truth — the package and the
+        # project metadata must agree with it too, or `flows --version`
+        # and the installed package would report a stale version while
+        # the AppImage says the new one (and vice versa).
+        self.assertIn(f'__version__ = "{version}"', _read("flows/__init__.py"))
+        self.assertIn(f'version = "{version}"', _read("pyproject.toml"))
 
     def test_recipe_parses_as_yaml_when_available(self):
         try:
