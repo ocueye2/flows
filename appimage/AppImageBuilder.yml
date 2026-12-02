@@ -56,4 +56,8 @@ AppDir:
 AppImage:
   arch: x86_64
   update-information: "gh-releases-zsync|ocueye2|flows|latest|Flows-*-x86_64.AppImage.zsync"
-  sign-key: null
+  # No sign-key: the AppImage is unsigned. DO NOT add "sign-key: null"
+  # here — appimage-builder's schema rejects null (it wants a string
+  # or the key absent), and that one line failed both CI runs in 19s
+  # with "Key 'sign-key' error: None should be instance of 'str'".
+  # See tests/test_packaging.py, which guards this exact failure.
